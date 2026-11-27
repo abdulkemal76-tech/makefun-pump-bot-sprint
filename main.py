@@ -47,14 +47,20 @@ LAMPORTS = makefun_bot.LAMPORTS_PER_SOL
 
 # ---- strategy parameters (tuned on the kit's dev window) ----
 # What the sweep found: a 10-minute hold with a +150% take-profit and a
-# 0.15 SOL stake is the sweet spot. The stake is capped by the 1%-of-reserves
-# size limit, so it only ever reaches 0.15 SOL on the hottest coins (whose
-# real quote reserves are already >= 15 SOL when first seen) -- the size
+# 0.05 SOL stake is the sweet spot. The stake is capped by the 1%-of-reserves
+# size limit, so it only ever reaches 0.05 SOL on the hottest coins (whose
+# real quote reserves are already >= 5 SOL when first seen) -- the size
 # limit itself becomes the quality filter. A +150% take-profit banks the
 # gradual climbers before they dump; +200% or more leaves too much on the
 # table, +100% or less sells the climbers too early. Holds of 5-15 minutes
-# are all positive; 30 minutes is not.
-STAKE_LAMPORTS = 150_000_000      # 0.15 SOL per coin (capped by the size limit)
+# are all positive; 30 minutes is not. The stress test (20 rebuilt copies
+# of the dev window) is what set the stake: at 0.15 SOL the dev score was
+# +0.39 but the stress median was -0.42 with only 1 of 20 copies positive,
+# while at 0.05 SOL the dev score is +0.30 with a stress median of -0.25
+# and 2 of 20 copies positive -- the smaller stake loses less typically and
+# keeps more upside on a fresh window, so it wins on robustness even though
+# it gives up the best single dev number.
+STAKE_LAMPORTS = 50_000_000         # 0.05 SOL per coin (capped by the size limit)
 MIN_CAP_LAMPORTS = 10_000_000     # only enter once the cap allows >= 0.01 SOL
 ENTRY_WINDOW_SLOTS = 3000         # only buy within ~10 min of a coin's creation
 TAKE_PROFIT = 1.50                # bank a gradual climber at +150%

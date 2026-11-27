@@ -26,12 +26,15 @@ stop-loss to free the slot on a dead coin, a +150% take-profit to bank the
 rare gradual climber, a -40% trailing stop, and a 10-minute hard exit to
 recycle the slot. It stops entering after 40 round trips and lets the rest
 sit in cash. The stake is capped by the size limit, so it only ever reaches
-0.15 SOL on the hottest coins -- the size limit itself becomes the quality
-filter.
+0.05 SOL on the hottest coins -- the size limit itself becomes the quality
+filter. The stake was set by the kit's stress test (20 rebuilt copies of the
+dev window): at 0.15 SOL the dev score was higher but the stress median was
+-0.42 SOL, while at 0.05 SOL the stress median is -0.25 SOL with more
+positive copies, so the smaller stake wins on robustness.
 
 Backtested on the kit's dev window with the house grader
-(`grade-local --driver process`): **+0.393 SOL net PnL** over 43 round
-trips, win rate 0.23, max drawdown 0.028, all guardrails met.
+(`grade-local --driver process`): **+0.305 SOL net PnL** over 43 round
+trips, win rate 0.23, max drawdown 0.018, all guardrails met.
 
 ## Run
 
